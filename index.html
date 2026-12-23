@@ -24,7 +24,8 @@ a{color:inherit}
 .defs{position:absolute;width:0;height:0}
 
 header{position:fixed;z-index:20;inset:0 0 auto;padding:0 var(--pad);display:flex;align-items:center;gap:28px;height:68px;background:linear-gradient(#000c,#0000)}
-header.solid{background:var(--bg)}
+header.solid{background:#2a2a2a66;-webkit-backdrop-filter:blur(7px) brightness(.68);backdrop-filter:blur(7px) brightness(.68)}
+[data-blur=strong] header.solid{-webkit-backdrop-filter:blur(30px) saturate(1.7) brightness(.68);backdrop-filter:blur(30px) saturate(1.7) brightness(.68)}
 .logo{font:400 30px/1 Anton,Impact,sans-serif;color:var(--red);text-decoration:none;letter-spacing:.01em;flex:none}
 nav{display:flex;gap:4px;margin-right:auto}
 nav a{flex:none;text-decoration:none;color:#ddd;padding:10px 9px;font-size:15px;white-space:nowrap}
@@ -138,8 +139,10 @@ footer p{max-width:100ch;margin-top:8px}
 .proto{position:fixed;z-index:30;bottom:14px;left:50%;translate:-50%;display:flex;align-items:center;background:#fff;color:#111;border-radius:30px;padding:4px;box-shadow:0 6px 30px #000a;font-size:15px;white-space:nowrap}
 .proto span{padding:0 10px 0 14px;color:#555}.proto button{min-height:44px;padding:0 18px;border-radius:30px;font-weight:700}
 .proto [aria-pressed=true]{background:#111;color:#fff}
+.proto span+button~span{border-left:1px solid #ccc;margin-left:6px}
 
 @media(max-width:1080px){
+header.solid{background:linear-gradient(var(--bg),#2a2a2a66 45%)}
 header:not(.solid){background-image:linear-gradient(#000e 30%,#000a 75%,#0000)}
 header{flex-wrap:wrap;height:auto;padding-top:8px;gap:0 14px}
 .logo{margin-right:auto}
@@ -147,6 +150,7 @@ nav{order:3;width:100%;overflow-x:auto;scrollbar-width:none;margin:0 -9px}
 .view main{padding-top:130px}
 .hero{height:690px}.say{width:44vw;bottom:100px}.say h1{font-size:max(54px,7.4vw)}}
 @media(max-width:700px){
+.proto{font-size:14px}.proto button{padding:0 12px}.proto span:first-child{display:none}.proto span{padding:0 6px 0 10px}
 .logo{font-size:25px}.tools{gap:8px}.tools .btn{padding:8px 13px}.bal small{display:none}
 .find:focus-within input,.find.on input{width:104px}
 .hero{height:750px}.hero>svg{width:auto;height:460px;aspect-ratio:16/9;left:50%;transform:translateX(-70.6%);inset-block:0 auto;max-width:none}
@@ -243,7 +247,7 @@ nav{order:3;width:100%;overflow-x:auto;scrollbar-width:none;margin:0 -9px}
   <button class="btn big white">Save limits</button>
   <label>Stop playing for a while</label><div class="pair"><button type="button" class="btn grey" data-break="24 hours">24 hours</button><button type="button" class="btn grey" data-break="1 week">1 week</button><button type="button" class="btn grey" data-break="6 months">6 months</button><button type="button" class="btn grey" data-break="good">Exclude me</button></div></form></dialog>
 <div id="toast" role="status" hidden></div>
-<div class="proto" role="group" aria-label="Prototype view"><span>View as</span><button data-mode-set="guest">Guest</button><button data-mode-set="player">Player</button></div>
+<div class="proto" role="group" aria-label="Prototype view"><span>View as</span><button data-mode-set="guest">Guest</button><button data-mode-set="player">Player</button><span>Blur</span><button data-blur-set="light">Light</button><button data-blur-set="strong">Strong</button></div>
 
 <script>
 {
@@ -333,7 +337,7 @@ $('#heroArt').innerHTML=`<defs><radialGradient id="hg"><stop stop-color="#ffdf8a
 +G('translate(820 500)',`<ellipse cx="-70" cy="262" rx="150" ry="16" fill="#0009"/>`+P('M-66-150C-66-164-44-168-30-164-18-168-2-162-2-150L24-142C28-136 10-132-30-132S-94-136-88-142Z','#050c10')+P('M-52-134H-12C-10-112-20-98-32-98S-54-112-52-134Z','#0c171c')+P('M-32-104C-2-100 24-88 30-60L46 74 28 80 14-4 26 170H8L2 260H-24L-30 176-40 260H-66L-68 170H-88L-74-4-92 80-110 74-92-60C-86-88-62-100-32-104Z','#050c10')+P('M2-96C20-90 28-78 30-60L46 74 40 76 22-52C20-74 14-86 2-96Z','#ffc04a')+R(20,76,70,50,'#0a1419','rx="6"')+S('M40 76V66H70V76','#ffc04a',4));
 
 /* ---------- state ---------- */
-let mode='guest',list=['deep','lantern','mask'],cap=200,used=30,off='',secs=1450,opener=null;
+let blur=new URLSearchParams(location.search).get('blur')=='strong'?'strong':'light',mode='guest',list=['deep','lantern','mask'],cap=200,used=30,off='',secs=1450,opener=null;
 const ic={play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg>',plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>',ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m4 13 5 5L20 6"/></svg>',down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>',r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m8 3 9 9-9 9"/></svg>',l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m16 3-9 9 9 9"/></svg>'};
 const pic=(g,k=1,flag='')=>`<span class="art"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-${g.id}"/></svg>${flag&&`<span class="flag">${flag}</span>`}<span class="name" style="font-family:${F[g.f]};--s:${g.s*k}">${g.name}</span></span>`;
 const tile=(g,k,flag,extra='')=>`<button class="card" data-open="${g.id}">${pic(g,k,flag)}${extra}</button>`;
@@ -346,9 +350,10 @@ const cont=()=>row('Continue playing','',['koi','vault','canyon'].map(i=>{const[
 const views={home:'Home',slots:'Slots',live:'Live casino',tables:'Tables',new:'New','my-list':'My list'};
 const sets={slots:g=>g.kind=='slot',live:g=>g.kind=='live',tables:g=>/table|crash/.test(g.kind)||/roulette|blackjack|baccarat/.test(g.id),new:g=>g.fresh,'my-list':g=>list.includes(g.id)};
 const here=()=>views[location.hash.slice(1)]?location.hash.slice(1):'home';
+const setBlur=()=>{document.documentElement.dataset.blur=blur;$$('[data-blur-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.blurSet==blur))};
 const draw=()=>{
   hide();const v=here(),q=$('#q').value.trim().toLowerCase(),home=v=='home'&&!q;
-  document.documentElement.dataset.mode=mode;
+  document.documentElement.dataset.mode=mode;setBlur();
   document.body.className=home?'home':'view';$('#hero').hidden=!home;$('#strip').hidden=!home;$('#promo').hidden=!home;
   $('#find').classList.toggle('on',!!q);
   $('#nav').innerHTML=Object.entries(views).filter(([k])=>k!='my-list'||mode=='player').map(([k,n])=>`<a href="#${k}" ${k==v&&!q?'aria-current="page"':''}>${n}</a>`).join('');
@@ -402,6 +407,7 @@ document.addEventListener('click',e=>{
   if(b('[data-close]'))return b('dialog').close();
   if(x=b('.arrow')){const k=x.parentNode.querySelector('.track'),d=x.matches('.n')?1:-1;return k.scrollBy({left:d*k.clientWidth*.85,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
   if(x=b('[data-mode-set]')){mode=x.dataset.modeSet;if(mode=='guest'&&here()=='my-list')location.hash='home';draw();return}
+  if(x=b('[data-blur-set]')){blur=x.dataset.blurSet;return setBlur()}
   if(x=b('[data-play]'))return play(x.dataset.play);
   if(x=b('[data-list]')){const id=x.dataset.list,has=list.includes(id);list=has?list.filter(i=>i!=id):[...list,id];const inGame=$('#game').open,y=page.scrollTop;draw();page.scrollTop=y;if(inGame)open(id);return say(has?'Removed from my list':'Added to my list')}
   if(x=b('[data-break]')){off=x.dataset.break;$('#limits').close();return say(off=='good'?'Self-exclusion is on. Games are closed.':`Break started: ${off}. Games are closed.`)}
@@ -416,8 +422,8 @@ $('#lf').onsubmit=e=>{e.preventDefault();const n=+$('#cap').value,up=n>cap;if(!u
 $('#q').oninput=()=>{draw();page.scrollTop=0};
 addEventListener('hashchange',()=>{$('#q').value='';draw();page.scrollTop=0});
 setInterval(()=>{if(mode!='player')return;secs++;$('#clock').textContent=[secs/3600,secs/60%60,secs%60].map(n=>String(n|0).padStart(2,'0')).join(':')},1000);
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({mode,list,cap,off,secs,q:$('#q').value}));
-const start=d=>{d=d||{};mode=d.mode||mode;list=d.list||list;cap=d.cap||cap;off=d.off||'';secs=d.secs||secs;$('#q').value=d.q||'';draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({mode,blur,list,cap,off,secs,q:$('#q').value}));
+const start=d=>{d=d||{};mode=d.mode||mode;blur=d.blur||blur;list=d.list||list;cap=d.cap||cap;off=d.off||'';secs=d.secs||secs;$('#q').value=d.q||'';draw()};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
