@@ -11,8 +11,9 @@
 <style>
 :root{color-scheme:dark;--bg:#131313;--up:#1f1f1f;--line:#3a3a3a;--ink:#fff;--soft:#bdbdbd;--red:#de1530;--gold:#ffc84a;--pad:max(4vw,16px)}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--bg);scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;padding-bottom:76px}
+/* body scrolls, not the document: iOS would paint a scrolling document behind its see-through address bar */
+html{background:var(--bg);height:100%;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;position:relative;height:100vh;height:100dvh;overflow:hidden auto;padding-bottom:76px}
 h1,h2,h3,p{margin:0}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
@@ -24,7 +25,6 @@ a{color:inherit}
 
 header{position:fixed;z-index:20;inset:0 0 auto;padding:0 var(--pad);display:flex;align-items:center;gap:28px;height:68px;background:linear-gradient(#000c,#0000)}
 header.solid{background:var(--bg)}
-header.solid:before{content:"";position:absolute;inset:auto 0 100%;height:50vh;background:var(--bg)}
 .logo{font:400 30px/1 Anton,Impact,sans-serif;color:var(--red);text-decoration:none;letter-spacing:.01em;flex:none}
 nav{display:flex;gap:4px;margin-right:auto}
 nav a{flex:none;text-decoration:none;color:#ddd;padding:10px 9px;font-size:15px;white-space:nowrap}
@@ -155,7 +155,7 @@ nav{order:3;width:100%;overflow-x:auto;scrollbar-width:none;margin:0 -9px}
 .card{width:44vw}.top .card{width:52vw}.live .card{width:42vw}
 .split,.join,.faq{grid-template-columns:minmax(0,1fr)}.cols,.more{grid-template-columns:1fr 1fr}
 .strip{gap:4px 24px}.strip button{margin-left:0}}
-@media(prefers-reduced-motion:reduce){*,:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*,:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body class="home">
@@ -378,7 +378,7 @@ const play=id=>{if(off)return say(off=='good'?'You are excluded from play.':`You
   $('#stage').innerHTML=pic(g).replace(/<span class="name".*?<\/span>/,'')+`<button class="rd x" data-close aria-label="Leave game">✕</button><div><h2>${g.name}</h2><i></i><p>The studio's game window opens here.</p><p>Balance €84.50</p></div>`;show('stage')};
 
 /* ---------- hover card ---------- */
-const pop=$('#pop');let timer;
+const pop=$('#pop'),page=document.body;let timer;
 const hide=()=>{clearTimeout(timer);pop.hidden=true};
 document.addEventListener('pointerover',e=>{
   if(e.pointerType!='mouse'||$('dialog[open]'))return;
@@ -390,10 +390,10 @@ document.addEventListener('pointerover',e=>{
     pop.hidden=true;pop.style.width=w+'px';pop.hidden=false;
     const h=pop.offsetHeight,vw=document.documentElement.clientWidth;
     pop.style.left=Math.max(12,Math.min(vw-w-12,b.left+b.width/2-w/2))+'px';
-    pop.style.top=scrollY+Math.max(76,Math.min(innerHeight-h-12,b.top+b.height/2-h/2))+'px'},380)});
-document.addEventListener('scroll',e=>{if(e.target!==document&&!pop.hidden)hide()},true);
-const stick=()=>$('#head').classList.toggle('solid',scrollY>0);
-addEventListener('scroll',stick,{passive:true});stick();
+    pop.style.top=page.scrollTop+Math.max(76,Math.min(innerHeight-h-12,b.top+b.height/2-h/2))+'px'},380)});
+document.addEventListener('scroll',e=>{if(e.target!==page&&!pop.hidden)hide()},true);
+const stick=()=>$('#head').classList.toggle('solid',page.scrollTop>0);
+page.addEventListener('scroll',stick,{passive:true});stick();
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
@@ -403,18 +403,18 @@ document.addEventListener('click',e=>{
   if(x=b('.arrow')){const k=x.parentNode.querySelector('.track'),d=x.matches('.n')?1:-1;return k.scrollBy({left:d*k.clientWidth*.85,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
   if(x=b('[data-mode-set]')){mode=x.dataset.modeSet;if(mode=='guest'&&here()=='my-list')location.hash='home';draw();return}
   if(x=b('[data-play]'))return play(x.dataset.play);
-  if(x=b('[data-list]')){const id=x.dataset.list,has=list.includes(id);list=has?list.filter(i=>i!=id):[...list,id];const inGame=$('#game').open,y=scrollY;draw();scrollTo({top:y,behavior:'instant'});if(inGame)open(id);return say(has?'Removed from my list':'Added to my list')}
+  if(x=b('[data-list]')){const id=x.dataset.list,has=list.includes(id);list=has?list.filter(i=>i!=id):[...list,id];const inGame=$('#game').open,y=page.scrollTop;draw();page.scrollTop=y;if(inGame)open(id);return say(has?'Removed from my list':'Added to my list')}
   if(x=b('[data-break]')){off=x.dataset.break;$('#limits').close();return say(off=='good'?'Self-exclusion is on. Games are closed.':`Break started: ${off}. Games are closed.`)}
   if(x=b('[data-do]')){const a=x.dataset.do;
     if(a=='join')return show('join');
     if(a=='limits'){if(mode=='guest')return say('Limits are set in your account. Switch to Player to see them.');$('#cap').value=cap;$('#capv').textContent='€'+cap;return show('limits')}
     return say(a=='cash'?'The cashier opens here.':'This page is not part of the prototype.')}
   if(x=b('[data-open]'))open(x.dataset.open)});
-$('#jf').onsubmit=e=>{e.preventDefault();$('#join').close();e.target.reset();mode='player';draw();scrollTo(0,0);say('Signed in as a sample player')};
+$('#jf').onsubmit=e=>{e.preventDefault();$('#join').close();e.target.reset();mode='player';draw();page.scrollTop=0;say('Signed in as a sample player')};
 $('#cap').oninput=e=>$('#capv').textContent='€'+e.target.value;
 $('#lf').onsubmit=e=>{e.preventDefault();const n=+$('#cap').value,up=n>cap;if(!up)cap=n;$('#limits').close();draw();say(up?`€${n} a day starts in 24 hours`:`Limit saved: €${n} a day`)};
-$('#q').oninput=()=>{draw();scrollTo({top:0,behavior:'instant'})};
-addEventListener('hashchange',()=>{$('#q').value='';draw();scrollTo({top:0,behavior:'instant'})});
+$('#q').oninput=()=>{draw();page.scrollTop=0};
+addEventListener('hashchange',()=>{$('#q').value='';draw();page.scrollTop=0});
 setInterval(()=>{if(mode!='player')return;secs++;$('#clock').textContent=[secs/3600,secs/60%60,secs%60].map(n=>String(n|0).padStart(2,'0')).join(':')},1000);
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({mode,list,cap,off,secs,q:$('#q').value}));
 const start=d=>{d=d||{};mode=d.mode||mode;list=d.list||list;cap=d.cap||cap;off=d.off||'';secs=d.secs||secs;$('#q').value=d.q||'';draw()};
