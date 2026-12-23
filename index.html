@@ -453,6 +453,7 @@ function slots(g){
     reels.forEach((e,x)=>{const mid=Array.from({length:12+x*4},roll),all=[...next[x],...mid,...grid[x]];e.innerHTML=all.map(s=>cell(s,g)).join('');
       if(!calm())e.animate([{transform:`translateY(${-(all.length-3)/all.length*100}%)`},{transform:'none'}],{duration:900+x*260,easing:'cubic-bezier(.25,.7,.25,1)'})});
     grid=next;await wait(960+(n-1)*260);if(!live1(r))return;
+    reels.forEach(e=>e.getAnimations().forEach(m=>m.cancel()));
     reels.forEach((e,x)=>[...e.children].forEach((c,y)=>y>2?c.remove():sum&&c.classList.add(win.has(x+'-'+y)?'hit':'dim')));
     settle(sum,stake);lock(false)}])}
 
