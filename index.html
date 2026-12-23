@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="guest">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>Marquee casino home</title>
+<meta name="claude:search" content="Clickable home page prototype for a fictional licensed online casino called Marquee, laid out like a film streaming service: dark ground, full-width featured game, sideways rows of illustrated covers, a Top 10 with giant numerals and cards that expand on hover. Switch between guest and signed-in player, search games, keep a list, set deposit limits.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=Cinzel:wght@800&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Limelight&family=Monoton&family=Orbitron:wght@800&family=Pacifico&family=Pirata+One&family=Rye&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#131313;--up:#1f1f1f;--line:#3a3a3a;--ink:#fff;--soft:#bdbdbd;--red:#de1530;--gold:#ffc84a;--pad:max(4vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;padding-bottom:76px}
+h1,h2,h3,p{margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+[data-mode=guest] .player,[data-mode=player] .guest{display:none!important}
+.defs{position:absolute;width:0;height:0}
+
+header{position:fixed;z-index:20;inset:0 0 auto;padding:0 var(--pad);display:flex;align-items:center;gap:28px;height:68px;background:linear-gradient(#000c,#0000);transition:background-color .3s}
+header.solid{background-color:var(--bg)}
+.logo{font:400 30px/1 Anton,Impact,sans-serif;color:var(--red);text-decoration:none;letter-spacing:.01em;flex:none}
+nav{display:flex;gap:4px;margin-right:auto}
+nav a{flex:none;text-decoration:none;color:#ddd;padding:10px 9px;font-size:15px;white-space:nowrap}
+nav a:hover{color:#fff}nav a[aria-current]{color:#fff;font-weight:700}
+.tools{display:flex;align-items:center;gap:12px;flex:none}
+.find{display:flex;align-items:center;height:44px;border:1px solid transparent}
+.find svg{width:22px;margin:0 10px;flex:none;pointer-events:none}
+.find input{width:0;padding:0;border:0;background:none;outline:0;height:42px;transition:width .25s}
+.find:focus-within,.find.on{border-color:#fff;background:#000a}
+.find:focus-within input,.find.on input{width:170px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:8px 20px;border-radius:4px;font-weight:700;background:var(--red);white-space:nowrap}
+.btn:hover{background:#f0253f}
+.btn.white{background:#fff;color:#111}.btn.white:hover{background:#d5d5d5}
+.btn.grey{background:#6d6d6eb8}.btn.grey:hover{background:#6d6d6e80}
+.btn svg{width:20px;height:20px}
+.big{min-height:52px;padding:8px 28px;font-size:18px}
+.bal{line-height:1.15;text-align:right;font-weight:700}.bal small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.age{border:2px solid #fff;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
+
+.hero{position:relative;height:clamp(560px,56vw,860px);overflow:hidden;background:#071a20}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 0,#1313 24%,#0000 40%),linear-gradient(90deg,#000b 0,#0000 58%)}
+.say{position:absolute;z-index:2;left:var(--pad);bottom:clamp(110px,14vw,210px);width:min(520px,88vw)}
+.say h1{font:400 clamp(58px,8.4vw,124px)/.92 Anton,Impact,sans-serif;text-transform:uppercase;text-shadow:0 4px 24px #0009}
+.say>p{margin-top:16px;font-size:clamp(16px,1.35vw,19px);text-shadow:0 1px 6px #000}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-weight:600}.meta b{color:var(--gold)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.say .terms{font-size:14px;color:#ddd;margin-top:14px}
+.hero .age{position:absolute;z-index:2;right:var(--pad);bottom:clamp(110px,14vw,210px);background:#111}
+.wheel{transform-origin:1130px 400px;animation:turn 40s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+
+main{position:relative;z-index:3}
+.home main{margin-top:clamp(-120px,-7vw,-50px)}
+.view main{padding-top:100px}
+.strip{margin:0 var(--pad) 34px;padding:14px 20px;background:var(--up);border-radius:6px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 34px}
+.strip span{font-size:15px;color:var(--soft)}.strip b{color:#fff;margin-left:5px;font-variant-numeric:tabular-nums}
+.strip button{margin-left:auto;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.row{position:relative;margin-bottom:clamp(26px,3vw,46px)}
+.row h2,.view h1{font-size:clamp(19px,1.6vw,25px);line-height:1.2;font-weight:700;padding:0 var(--pad);margin-bottom:12px}
+.view h1{font-size:clamp(32px,3.4vw,48px);margin-bottom:24px}
+.track{display:flex;align-items:flex-start;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);padding:4px var(--pad);scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.card{--w:calc((100vw - 2*var(--pad) - 40px)/6);flex:none;width:clamp(200px,var(--w),340px);scroll-snap-align:start;text-align:left;position:relative}
+.art{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:5px;container-type:inline-size;background:#222}
+.art>svg{position:absolute;inset:0;width:100%;height:100%}
+.art:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(#0000,#000b)}
+.name{position:absolute;z-index:1;left:4%;right:4%;bottom:7%;text-align:center;line-height:.98;color:#fff;text-shadow:0 .03em .12em #000;font-size:calc(var(--s)*1cqi);text-wrap:balance}
+.flag{position:absolute;z-index:2;top:0;left:0;background:var(--red);font-size:13px;line-height:1;font-weight:700;padding:6px 9px;border-radius:5px 0 5px 0}
+.under{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--soft);padding-top:7px}
+.bar{display:block;height:4px;background:#555;margin-top:8px}.bar i{display:block;height:100%;background:var(--red)}
+.arrow{position:absolute;z-index:4;top:38px;bottom:0;width:max(4vw,16px);display:none;place-items:center;background:#0009;opacity:0;transition:opacity .2s}
+.arrow svg{width:26px}.arrow.n{right:0}.arrow.p{left:0}
+.row:hover .arrow,.arrow:focus-visible{opacity:1}
+@media(hover:hover){.arrow{display:grid}}
+.top .card{width:clamp(210px,calc((100vw - 2*var(--pad) - 40px)/5.6),330px);display:flex;justify-content:flex-end}
+.top .art{width:57%;aspect-ratio:2/3;border-radius:0 5px 5px 0}
+.top .num{position:absolute;left:0;bottom:0;height:100%;width:56%}
+.live .under{justify-content:flex-start;flex-wrap:wrap;gap:0 14px;white-space:nowrap}.live .under span+span{color:#fff}
+.top .num text{font:400 200px Anton,Impact,sans-serif;fill:var(--bg);stroke:#a3a3a3;stroke-width:5;paint-order:stroke}
+.live .card{width:max(180px,calc((100vw - 2*var(--pad) - 24px)/4))}.live .art{aspect-ratio:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,45%),1fr));gap:34px 14px;padding:0 var(--pad) 60px}
+.grid .card{width:auto}
+.none{padding:0 var(--pad) 60px;color:var(--soft);font-size:18px;min-height:40vh}
+
+#pop{position:absolute;z-index:15;width:360px;background:#1b1b1b;border-radius:8px;overflow:hidden;box-shadow:0 12px 40px #000c;animation:grow .2s ease-out}
+@keyframes grow{from{transform:scale(.8);opacity:.3}}
+#pop .art{border-radius:0;cursor:pointer}#pop .art>svg{animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.14)}}
+.info{padding:16px}.tags{color:var(--soft);font-size:15px;margin-top:6px}
+.rounds{display:flex;gap:9px;margin-bottom:13px}
+.rd{width:44px;height:44px;border-radius:50%;border:2px solid #8a8a8a;display:grid;place-items:center;background:#2a2a2a;flex:none}
+.rd:hover{border-color:#fff}.rd svg{width:20px;height:20px}.rd.go{background:#fff;color:#111;border-color:#fff}.rd.end{margin-left:auto}
+
+dialog{border:0;padding:0;background:#181818;color:#fff;border-radius:10px;width:min(860px,calc(100vw - 24px));max-height:calc(100dvh - 40px);overflow:auto;box-shadow:0 20px 80px #000}
+dialog::backdrop{background:#000b}
+dialog.slim{width:min(480px,calc(100vw - 24px));padding:30px}
+.x{position:absolute;z-index:5;right:14px;top:14px;background:#181818}
+#game .art{border-radius:0}#game .acts{margin:0}
+.body{padding:26px clamp(18px,4vw,42px) 40px}
+.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 40px;margin:24px 0 34px}
+dl{margin:0;display:grid;grid-template-columns:auto auto;gap:6px 16px;align-content:start;font-size:15px}dt{color:var(--soft)}dd{margin:0;text-align:right;font-weight:600}
+.body h3{font-size:21px;margin-bottom:14px}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.more .card{width:auto}
+.slim h2{font-size:27px;line-height:1.15;padding-right:44px;margin-bottom:10px}.slim p{color:#d0d0d0}
+.slim label{display:block;font-weight:600;margin-top:20px}
+.slim select{display:block;width:100%;height:48px;margin-top:7px;padding:0 12px;background:#2b2b2b;border:1px solid #777;border-radius:4px}
+.slim input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+.slim .check{display:flex;gap:12px;align-items:flex-start;font-weight:400}.check input{width:24px;height:24px;accent-color:var(--red);flex:none}
+.slim .btn{width:100%;margin-top:22px}.slim .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair .btn{margin-top:10px}
+#stage{width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0;background:#000}
+#stage .art{height:100%;aspect-ratio:auto;border-radius:0}
+#stage .art:after{inset:0;background:#000a}
+#stage div{position:absolute;z-index:2;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;padding:24px}
+#stage h2{font-size:clamp(32px,5vw,52px);line-height:1.05}
+#stage i{width:min(320px,70vw);height:4px;background:#555;overflow:hidden}#stage i:after{content:"";display:block;height:100%;background:var(--red);animation:load 1.6s ease-out}
+@keyframes load{from{width:0}}
+
+.join{background:var(--red);padding:clamp(40px,6vw,84px) var(--pad);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 6vw;align-items:center;margin-top:20px}
+.join h2{font:400 clamp(38px,5vw,72px)/1 Anton,Impact,sans-serif}.join p{font-size:18px;max-width:52ch}.join small{display:block;margin-top:14px;font-size:14px}
+.join .btn{margin-top:20px}
+.faq{padding:clamp(40px,5vw,72px) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 5vw}
+.faq h2{font-size:clamp(30px,3.2vw,44px);line-height:1.08}
+details{background:#2b2b2b;margin-bottom:8px}summary{cursor:pointer;padding:18px 22px;font-size:19px;font-weight:600}details p{padding:0 22px 20px;color:#ddd;max-width:70ch}
+footer{border-top:1px solid var(--line);padding:40px var(--pad) 50px;color:var(--soft);font-size:15px}
+.care{display:flex;gap:18px;align-items:center;color:#fff;font-size:17px;margin-bottom:28px}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 24px;margin-bottom:26px}
+.cols button{text-align:left;min-height:44px;text-decoration:underline;text-underline-offset:3px}.cols button:hover{color:#fff}
+footer p{max-width:100ch;margin-top:8px}
+#toast{position:fixed;z-index:60;left:50%;bottom:84px;translate:-50%;background:#fff;color:#111;padding:12px 20px;border-radius:5px;font-weight:600;width:max-content;max-width:90vw}
+.proto{position:fixed;z-index:30;bottom:14px;left:50%;translate:-50%;display:flex;align-items:center;background:#fff;color:#111;border-radius:30px;padding:4px;box-shadow:0 6px 30px #000a;font-size:15px;white-space:nowrap}
+.proto span{padding:0 10px 0 14px;color:#555}.proto button{min-height:44px;padding:0 18px;border-radius:30px;font-weight:700}
+.proto [aria-pressed=true]{background:#111;color:#fff}
+
+@media(max-width:1080px){
+header{background-image:linear-gradient(#000e 30%,#000a 75%,#0000);flex-wrap:wrap;height:auto;padding-top:8px;gap:0 14px}
+.logo{margin-right:auto}
+nav{order:3;width:100%;overflow-x:auto;scrollbar-width:none;margin:0 -9px}
+.view main{padding-top:130px}
+.hero{height:690px}.say{width:44vw;bottom:100px}.say h1{font-size:max(54px,7.4vw)}}
+@media(max-width:700px){
+.logo{font-size:25px}.tools{gap:8px}.tools .btn{padding:8px 13px}.bal small{display:none}
+.find:focus-within input,.find.on input{width:104px}
+.hero{height:750px}.hero>svg{width:auto;height:460px;aspect-ratio:16/9;left:50%;transform:translateX(-70.6%);inset-block:0 auto;max-width:none}
+.hero:after{background:linear-gradient(0deg,var(--bg) 40%,#131313a0 56%,#0000 72%)}
+.say{bottom:76px;width:auto;right:var(--pad)}.say h1{font-size:62px}.hero .age{display:none}
+.card{width:44vw}.top .card{width:52vw}.live .card{width:42vw}
+.split,.join,.faq{grid-template-columns:minmax(0,1fr)}.cols,.more{grid-template-columns:1fr 1fr}
+.strip{gap:4px 24px}.strip button{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*,:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="home">
+<svg class="defs" aria-hidden="true"><defs id="defs"></defs></svg>
+
+<header id="head">
+  <a class="logo" href="#home">MARQUEE</a>
+  <nav id="nav" aria-label="Main"></nav>
+  <div class="tools">
+    <label class="find" id="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 6 6"/></svg><input id="q" type="search" placeholder="Search games" aria-label="Search games"></label>
+    <div class="bal player">€84.50<small>Balance</small></div>
+    <button class="btn player" data-do="cash">Deposit</button>
+    <button class="btn guest" data-do="join">Join</button>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <svg id="heroArt" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="say">
+    <h1>Midnight Vault</h1>
+    <p>One night, one door, five reels of tumblers. Crack the combination and the vault swings open for a round of free spins.</p>
+    <p class="meta"><b>RTP 96.4%</b><span>High volatility</span><span>From €0.10</span></p>
+    <div class="acts">
+      <button class="btn white big player" data-play="vault"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2v20l17-10z"/></svg>Play</button>
+      <button class="btn big guest" data-do="join">Join to play</button>
+      <button class="btn grey big" data-open="vault">More info</button>
+    </div>
+    <p class="terms guest">New players: 100% on a first deposit up to €100. Wager 35x within 30 days, max bet €5. 18+, terms apply.</p>
+  </div>
+  <span class="age" title="Adults only">18+</span>
+</section>
+
+<main id="main">
+  <div class="strip player" id="strip">
+    <span>This session<b id="clock">00:24:10</b></span>
+    <span>Result<b>−€5.50</b></span>
+    <span>Deposit limit left today<b id="left"></b></span>
+    <button data-do="limits">Change limits</button>
+  </div>
+  <div id="rows"></div>
+</main>
+
+<div id="promo" class="guest">
+  <section class="join">
+    <h2>Pick your seat</h2>
+    <div><p>Opening an account takes an age and identity check, then you choose a daily deposit limit before the first game.</p>
+    <button class="btn white big" data-do="join">Create account</button>
+    <small>18+. Only in countries where Marquee holds a licence.</small></div>
+  </section>
+  <section class="faq">
+    <h2>Before you play</h2>
+    <div>
+      <details open><summary>What does RTP mean?</summary><p>Return to player is the share of all stakes a game pays back over millions of rounds. At 96%, the game keeps €4 of every €100 staked on average. A single session can end far above or below that.</p></details>
+      <details><summary>Why do you check my identity?</summary><p>A licensed casino has to confirm that every player is an adult, plays on their own account and is not on a self-exclusion register.</p></details>
+      <details><summary>Can I limit what I spend?</summary><p>Yes. You set a deposit limit when you join. Lowering it works at once, raising it takes effect only after a waiting period.</p></details>
+      <details><summary>How do I stop?</summary><p>Take a break from one day to six months, or exclude yourself completely, from the limits panel or the foot of any page.</p></details>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="care"><span class="age">18+</span><p style="margin:0">Gambling is paid entertainment, not a way to earn. If it stops being fun, stop.</p></div>
+  <div class="cols">
+    <button data-do="limits">Deposit limits</button><button data-do="limits">Take a break</button><button data-do="limits">Self-exclusion</button><button data-do="soon">Help in your country</button>
+    <button data-do="soon">Licence and regulator</button><button data-do="soon">Game rules and RTP</button><button data-do="soon">Bonus terms</button><button data-do="soon">Payments</button>
+    <button data-do="soon">Privacy</button><button data-do="soon">Complaints</button><button data-do="soon">Affiliates</button><button data-do="soon">Contact</button>
+  </div>
+  <p>Operator name, licence number and regulator link go here before launch.</p>
+  <p>Marquee is a fictional brand. Games, figures, balance and offer are sample content.</p>
+</footer>
+
+<div id="pop" hidden></div>
+<dialog id="game" aria-label="Game details"></dialog>
+<dialog id="stage" aria-label="Game window"></dialog>
+<dialog id="join" class="slim" aria-labelledby="jt"><button class="rd x" data-close aria-label="Close">✕</button>
+  <form id="jf"><h2 id="jt">Create your account</h2><p>First step of registration. Identity check and deposit limit follow.</p>
+  <label for="country">Country of residence<select id="country"><option>Germany</option><option>Denmark</option><option>Italy</option><option>Malta</option><option>Netherlands</option><option>Spain</option><option>Sweden</option></select></label>
+  <label class="check" for="adult"><input id="adult" type="checkbox" required><span>I am 18 or older and will play only with my own money.</span></label>
+  <button class="btn big">Continue</button></form></dialog>
+<dialog id="limits" class="slim" aria-labelledby="lt"><button class="rd x" data-close aria-label="Close">✕</button>
+  <form id="lf"><h2 id="lt">Limits and breaks</h2>
+  <label for="cap">Daily deposit limit: <output id="capv"></output></label><input id="cap" type="range" min="10" max="500" step="10">
+  <p>A lower limit works at once. A higher one starts after 24 hours.</p>
+  <label for="remind">Remind me how long I have played<select id="remind"><option>Every 15 minutes</option><option selected>Every 30 minutes</option><option>Every hour</option></select></label>
+  <button class="btn big white">Save limits</button>
+  <label>Stop playing for a while</label><div class="pair"><button type="button" class="btn grey" data-break="24 hours">24 hours</button><button type="button" class="btn grey" data-break="1 week">1 week</button><button type="button" class="btn grey" data-break="6 months">6 months</button><button type="button" class="btn grey" data-break="good">Exclude me</button></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+<div class="proto" role="group" aria-label="Prototype view"><span>View as</span><button data-mode-set="guest">Guest</button><button data-mode-set="player">Player</button></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* ---------- drawing ---------- */
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const C=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
+const R=(x,y,w,h,f,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${e}/>`;
+const P=(d,f,e='')=>`<path d="${d}" fill="${f}" ${e}/>`;
+const S=(d,c,w,e='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${e}/>`;
+const G=(t,s)=>`<g transform="${t}">${s}</g>`;
+const at=(a,r)=>`${(Math.cos(a)*r).toFixed(1)} ${(Math.sin(a)*r).toFixed(1)}`;
+const wedge=(a,b,r)=>`M0 0L${at(a,r)}A${r} ${r} 0 0 1 ${at(b,r)}Z`;
+const T=Math.PI*2;
+const rays=(x,y,n,f,o=.2)=>G(`translate(${x} ${y})`,many(n,i=>P(wedge(i*T/n,(i+.5)*T/n,300),f,`opacity="${o}"`)));
+const stars=(n,h=100,c='#fff')=>many(n,()=>C((rnd()*320).toFixed(),(rnd()*h).toFixed(),(rnd()*.9+.3).toFixed(1),c,`opacity="${(rnd()*.6+.3).toFixed(1)}"`));
+const grads={sky1:['#2b0f4a','#e0455e'],gold:['#ffe69a','#c67a12'],steel:['#a9c3c7','#33545c'],night:['#0a1a3f','#2a5d9c'],sun:['#ffd24d','#f2622e'],sea:['#0c7f9e','#04243f'],pond:['#0b6f72','#04303d'],blood:['#3d0713','#b3142c'],pink:['#ff8fc4','#ff4b7d'],felt:['#0f7a52','#053a2b'],ice:['#07223f','#1a7f8f'],vault:['#14505a','#061b21'],can:['#ffb14a','#d3481f'],plum:['#5b1173','#1c0630'],red:['#ff5a4a','#a80f22'],glow:['#fff3c4','#ffb02e'],ruby:['#7c0c2c','#22040f'],green:['#8fdc5a','#2c8a3a']};
+const u=k=>`url(#g-${k})`;
+const door=(r)=>C(0,0,r,'#0a2026')+C(0,0,r*.97,u('steel'))+C(0,0,r*.83,'#1d3d45')+C(0,0,r*.8,u('steel'))+many(20,i=>{const a=i*T/20;const[x,y]=at(a,r*.9).split(' ');return C(x,y,r*.035,'#17343b')+C(+x-r*.008,+y-r*.01,r*.024,'#d3e3e4')})+C(0,0,r*.58,'#17343b')+C(0,0,r*.555,u('steel'));
+const wheel=(r)=>many(5,i=>{const a=i*T/5-1.57;return S(`M0 0L${at(a,r*.44)}`,'#8a5410',r*.085,'stroke-linecap="round"')+S(`M0 0L${at(a,r*.44)}`,'#ffd36b',r*.05,'stroke-linecap="round"')+G(`translate(${at(a,r*.46)})`,C(0,0,r*.07,'#8a5410')+C(-r*.01,-r*.012,r*.055,u('gold')))})+C(0,0,r*.3,'none',`stroke="#e0a02e" stroke-width="${r*.035}"`)+C(0,0,r*.15,'#8a5410')+C(-r*.008,-r*.012,r*.13,u('gold'));
+const bars=(x,y,n,k=1)=>G(`translate(${x} ${y}) scale(${k})`,many(n,r=>many(n-r,c=>G(`translate(${c*48+r*24} ${-r*20})`,P('M6 0H40L46 18H0Z',u('gold'))+P('M6 0H40L37 5H9Z','#fff0b5')+P('M46 18 40 0 37 5 41 18Z','#95570c')))));
+const spade=(c)=>P('M0-12C9-3 13 1 13 6 13 12 5 13 2 8L5 15H-5L-2 8C-5 13-13 12-13 6-13 1-9-3 0-12Z',c);
+const heart=(c)=>P('M0 13C-14 3-14-3-13-7-11-13-3-12 0-5 3-12 11-13 13-7 14-3 14 3 0 13Z',c);
+const card=(x,y,a,l,suit,c)=>G(`translate(${x} ${y}) rotate(${a})`,R(-24,-33,52,70,'#0005','rx="6"')+R(-27,-36,54,72,'#fffaf0','rx="6"')+`<text x="-21" y="-17" font-family="Anton,Impact" font-size="17" fill="${c}">${l}</text>`+G('translate(2 6) scale(1.35)',suit(c)));
+const peaks=(d,f)=>P(d+'V180H0Z',f);
+const die=(x,y,a,k,c)=>G(`translate(${x} ${y}) rotate(${a}) scale(${k})`,P('M0-30 30-15 0 0-30-15Z',c[0])+P('M-30-15 0 0V34L-30 18Z',c[1])+P('M30-15 0 0V34L30 18Z',c[2])+`<ellipse cx="0" cy="-15" rx="6" ry="3.2" fill="#fff"/>`+[[-22,-3],[-8,20],[-15,8]].map(p=>`<ellipse cx="${p[0]}" cy="${p[1]+1}" rx="3" ry="4" fill="#fff"/>`).join('')+[[8,6],[22,-1],[8,23],[22,16]].map(p=>`<ellipse cx="${p[0]}" cy="${p[1]}" rx="3" ry="4" fill="#fff"/>`).join(''));
+const lantern=(x,y,k)=>G(`translate(${x} ${y}) scale(${k})`,C(0,0,34,'#ffb02e','opacity=".22"')+S('M0-60V-20','#5d1010',1.5)+`<ellipse rx="21" ry="17" fill="${u('red')}"/><ellipse rx="10" ry="17" fill="#ff8a4a" opacity=".55"/>`+R(-9,-20,18,4,u('gold'))+R(-9,16,18,4,u('gold'))+S('M0 20V36M-4 20V32M4 20V32','#ffc84a',1.6));
+const bat=(x,y,k)=>G(`translate(${x} ${y}) scale(${k})`,P('M0 0C-2-3-3-5-3-8L-1-6H1L3-8C3-5 2-3 0 0ZM0-4C6-12 15-12 22-6 17-7 14-4 13 0 9-3 4-2 0 4-4-2-9-3-13 0-14-4-17-7-22-6-15-12-6-12 0-4Z','#14040a'));
+const roul=(r)=>C(0,0,r,'#5a2d10')+C(0,0,r*.94,u('gold'))+C(0,0,r*.9,'#1a0c06')+many(37,i=>P(wedge(i*T/37,(i+1)*T/37,r*.86),i==0?'#17a05a':i%2?'#d3162e':'#17171a','stroke="#e8c479" stroke-width=".5"'))+C(0,0,r*.6,'#6b3513')+C(0,0,r*.57,'#8a4a1c')+many(8,i=>S(`M0 0L${at(i*T/8,r*.56)}`,'#5a2d10',1.4))+many(4,i=>S(`M0 0L${at(i*T/4+.4,r*.34)}`,'#ffd36b',r*.05,'stroke-linecap="round"'))+C(0,0,r*.13,u('gold'))+C(r*.55,-r*.52,r*.055,'#fff');
+
+const art={
+vault:()=>R(0,0,320,180,u('vault'))+rays(160,72,12,'#ffcf5a',.1)+C(142,72,60,u('glow'))+G('translate(170 72)',door(62)+wheel(62))+bars(52,140,3,.6)+bars(212,142,3,.6),
+anubis:()=>R(0,0,320,180,u('sun'))+rays(160,62,16,'#fff0a8',.25)+C(160,62,36,'#fff0b0')+P('M20 150 92 62 164 150Z','#b4491c')+P('M92 62 164 150H110Z','#83300f')+P('M168 150 240 50 318 150Z','#c65a22')+P('M240 50 318 150H262Z','#8d3712')+P('M0 142Q80 128 170 142T320 138V180H0Z','#6b230e')+G('translate(160 88)',P('M-7-62-14-24C-22-14-26 10-34 60H34C26 10 22-14 14-24L7-62 2-34H-2Z','#1a0f1e')+P('M-12-24C-16-12 0 26 0 26S16-12 12-24L0-32Z','#2c1a35')+P('M-9-13-2-9-8-7ZM9-13 2-9 8-7Z','#ffd24d')+P('M-25 26C-10 38 10 38 25 26L32 52H-32Z',u('gold'))+many(6,i=>S(`M${-20+i*8} 32L${-25+i*10} 52`,'#1b5fa8',3))),
+koi:()=>R(0,0,320,180,u('pond'))+many(5,i=>`<ellipse cx="160" cy="76" rx="${34+i*32}" ry="${17+i*17}" fill="none" stroke="#7fe0d2" stroke-width="1.4" opacity="${.45-i*.07}"/>`)+[[50,40,30],[268,120,34],[276,30,22],[44,136,24]].map(p=>G(`translate(${p[0]} ${p[1]})`,P(wedge(.4,5.9,p[2]),'#1f9a57')+P(wedge(.4,2.4,p[2]),'#157543'))).join('')+[[1,142,56,0],[-1,180,94,1]].map(k=>G(`translate(${k[1]} ${k[2]}) scale(${k[0]} ${k[0]}) rotate(-14)`,P('M-44 4C-58-10-66-12-72-8-64-2-64 6-70 16-60 16-52 12-44 6Z',k[3]?'#ffd2b0':'#ff7a3c')+P('M-8-14C-2-30 10-30 16-26L10-12ZM-6 14C-2 28 8 30 14 26L10 12Z','#ffb08a')+P('M-48 4C-20-22 20-24 44-4 50 2 44 8 38 11 10 24-22 20-48 4Z','#fff4ea')+P(k[3]?'M-20-10C-6-20 6-18 10-12 6 0-8 8-20-10ZM22-14C36-10 44-4 46 1 34 4 24-2 22-14Z':'M-34-3C-18-18-2-20 6-17 4-2-20 8-34-3ZM18-16C32-13 40-7 45-2 36 6 22 2 18-16Z','#f2451f')+C(36,-3,2.4,'#111'))).join(''),
+roulette:()=>R(0,0,320,180,u('ruby'))+rays(160,74,10,'#ff5a6a',.12)+`<ellipse cx="164" cy="126" rx="100" ry="26" fill="#0006"/>`+G('translate(160 74)',roul(68)),
+blackjack:()=>R(0,0,320,180,u('felt'))+S('M20 24Q160 100 300 24','#e8c479',2,'opacity=".6"')+S('M20 36Q160 112 300 36','#e8c479',1,'opacity=".6"')+card(136,72,-14,'A',spade,'#17171a')+card(178,68,12,'K',heart,'#d3162e')+[[74,104,'#d3162e'],[250,100,'#1c56b8']].map(p=>many(4,i=>`<ellipse cx="${p[0]}" cy="${p[1]-i*7+4}" rx="22" ry="10" fill="#0008"/><ellipse cx="${p[0]}" cy="${p[1]-i*7}" rx="22" ry="10" fill="${p[2]}"/><ellipse cx="${p[0]}" cy="${p[1]-i*7}" rx="17" ry="7.4" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 6"/>`)).join(''),
+count:()=>R(0,0,320,180,u('blood'))+C(160,64,48,'#ffd9b0')+C(148,54,8,'#f0b98d')+C(176,76,11,'#f0b98d')+peaks('M0 118 50 84 96 116 150 98 210 118 268 78 320 112','#4d0817')+G('translate(160 0)',P('M-46 150V84L-38 66-30 84V96H-18V62L-9 34 0 62V84H10V50L20 24 30 50V96H38V78L45 60 52 78V150Z','#1b050b')+R(-12,68,5,9,'#ffc84a')+R(17,58,6,10,'#ffc84a')+R(-40,92,4,7,'#ffc84a')+R(42,88,4,7,'#ffc84a')+R(17,82,5,8,'#ffc84a'))+peaks('M0 146Q90 116 170 134T320 128','#14040a')+bat(110,42,1)+bat(222,30,.8)+bat(248,62,.6)+bat(78,72,.7),
+deep:()=>R(0,0,320,180,u('sea'))+P('M130 0 90 180H170L160 0ZM200 0 230 180H290L226 0Z','#7fe6f0','opacity=".12"')+peaks('M0 140Q40 108 90 134T190 136 320 116','#032038')+G('translate(158 76)',P('M44 6 120-14V40Z','#fff6b8','opacity=".35"')+P('M-62-16-46 0-62 18-70 14V-12Z','#b87a10')+R(-14,-42,26,20,'#d99317','rx="4"')+S('M4-42V-54H16','#d99317',5)+`<ellipse rx="56" ry="27" fill="${u('gold')}"/>`+P('M-54 6C-30 34 30 34 54 6 40 28-40 28-54 6Z','#9c5c0c')+[-24,2,28].map(x=>C(x,-2,10,'#8a5410')+C(x,-2,7.4,'#9ff0ff')+P(`M${x-5}-5a7 7 0 0 1 6-3`,'#fff')).join(''))+many(9,i=>C(92-i*4+rnd()*14,70-i*8,1+rnd()*3,'none','stroke="#bff6ff"'))+many(4,i=>S(`M${30+i*84} 180q-10-16 0-28t0-24`,'#0e8f7a',5,'stroke-linecap="round"')),
+viking:()=>R(0,0,320,180,u('night'))+C(230,40,20,'#f3f0d8')+peaks('M0 104 44 58 82 96 128 48 180 100 236 66 320 108','#1b3f74')+P('M128 48 146 66 130 64 118 72 110 68ZM44 58 56 70 44 68 34 68Z','#e4eefc')+R(0,108,320,72,'#0b2a52')+G('translate(160 96)',S('M0-84V22','#4a2a12',4)+P('M-42-76Q0-64 42-76 34-40 42-14 0-2-42-14-34-40-42-76Z','#f5ead2')+P('M-25-72-14-70Q-9-40-14-8L-25-11Q-18-40-25-72ZM14-70 25-72Q18-40 25-11L14-8Q9-40 14-70ZM-4-69H4V-6H-4Z','#cf2a2a')+P('M-78-14C-74 26-50 34 0 34S74 26 78-14C84-24 92-20 90-12 88-38 68-34 68-6 40 12-40 12-68-6-68-34-88-38-90-12-92-20-84-24-78-14Z','#6d3a17')+many(6,i=>C(-45+i*18,13,8,i%2?'#e8c04a':'#cf2a2a')+C(-45+i*18,13,2.6,'#f5ead2')))+S('M0 134q20-12 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0','#7fb7ea',4)+P('M0 142q20-12 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0V180H0Z','#0f3a6c'),
+candy:()=>R(0,0,320,180,u('pink'))+rays(160,70,14,'#fff',.2)+G('translate(160 66)',C(0,0,44,'#fff')+many(8,i=>P(`M0 0Q${at(i*T/8+.5,28)} ${at(i*T/8,42)}A42 42 0 0 1 ${at((i+.5)*T/8,42)}Q${at((i+.5)*T/8+.5,28)} 0 0Z`,['#ff2e63','#ffb800','#21b6e8','#8b3ff0'][i%4]))+P('M-30-22A38 38 0 0 1-8-37','none','stroke="#fff" stroke-width="6" stroke-linecap="round"'))+[[74,42,-24,'#21b6e8'],[250,48,20,'#8b3ff0'],[66,112,14,'#ffb800'],[258,112,-16,'#ff2e63']].map(p=>G(`translate(${p[0]} ${p[1]}) rotate(${p[2]})`,P('M-14 0-32-13V13ZM14 0 32-13V13Z',p[3],'opacity=".8"')+C(0,0,17,p[3])+S('M-9-9A13 13 0 0 1 2-13','#fff',4,'stroke-linecap="round"'))).join(''),
+dice:()=>R(0,0,320,180,'#f2b90f')+P('M0 0H130L250 180H0Z','#ffd13d')+`<ellipse cx="140" cy="112" rx="56" ry="12" fill="#a06f00"/><ellipse cx="206" cy="96" rx="40" ry="9" fill="#a06f00"/>`+die(136,66,-12,1.35,['#ff6a5c','#d31a2c','#96091a'])+die(204,58,18,1,['#5a5a66','#2a2a33','#111118']),
+orchard:()=>R(0,0,320,180,'#fff1cf')+rays(160,76,18,'#ffbf3d',.45)+S('M136 82C140 50 160 32 188 24M182 90C186 60 188 40 188 24','#3c7a1e',5,'stroke-linecap="round"')+P('M188 24C208 4 236 10 246 22 226 36 204 36 188 24Z',u('green'))+[[132,92,27],[184,100,27]].map(p=>C(p[0]+2,p[1]+3,p[2],'#7a0617')+C(p[0],p[1],p[2],u('red'))+P(`M${p[0]-16}${' '}${p[1]-7}a18 18 0 0 1 11-11`,'none','stroke="#fff" stroke-width="5" stroke-linecap="round"')).join('')+G('translate(66 92)',P('M0-34C24-34 22-6 32 16H-32C-22-6-24-34 0-34Z',u('gold'))+R(-34,15,68,8,'#a8640d','rx="4"')+C(0,27,7,'#a8640d'))+G('translate(258 90) rotate(-18)',`<ellipse rx="34" ry="24" fill="#ffd21f"/>`+P('M30-8 44-3 44 5 30 9Z','#ffd21f')+S('M-20-10A26 18 0 0 1 0-17','#fff',5,'stroke-linecap="round"')),
+canyon:()=>R(0,0,320,180,u('can'))+C(206,50,26,'#fff0b0')+P('M0 150V58H34L44 74H76V96H100V150Z','#b8401c')+P('M320 150V48H282L270 70H240V98H218V150Z','#a13416')+P('M0 88H76V96H0ZM240 84H320V92H240Z','#7e240e')+P('M0 138H320V180H0Z','#5d1a0a')+S('M0 136H320','#2b0c05',4)+many(16,i=>R(i*21,136,9,8,'#2b0c05'))+G('translate(158 102)',G('translate(-2 -14)',many(9,i=>C(-26+i*6.6,-(4-Math.abs(4-i))*3.4,8,i%2?'#ffd35c':'#f0a51d')))+P('M-42-14H42L32 22H-32Z','#5b6670')+P('M-42-14H42L40-6H-40Z','#8b98a3')+P('M42-14 32 22H18L26-14Z','#3d464e')+[-20,20].map(x=>C(x,26,9,'#20262b')+C(x,26,4,'#8b98a3')).join(''))+G('translate(262 116)',S('M0 24V-24M0 6H-13V-8M0 0H13V-14','#2c6b34',9,'stroke-linecap="round" stroke-linejoin="round"')),
+baccarat:()=>R(0,0,320,180,u('plum'))+P('M160-6 40 130H280Z','#ffd98a','opacity=".3"')+P('M118 0H202L190 16H130Z','#f0b13a')+`<ellipse cx="160" cy="128" rx="140" ry="30" fill="#0c5b46"/><ellipse cx="160" cy="125" rx="126" ry="24" fill="#138064"/>`+card(118,82,-18,'9',heart,'#d3162e')+card(160,76,0,'Q',spade,'#17171a')+card(202,82,18,'J',heart,'#d3162e'),
+apex:()=>R(0,0,320,180,'#101a4a')+stars(50,170)+C(262,150,64,'#ff7d4d')+C(276,162,64,'#c4462f')+S('M0 176C90 172 140 150 158 100','#ffce3d',16,'opacity=".25"')+S('M0 176C90 172 140 150 158 100','#ffce3d',5)+G('translate(172 62) rotate(24)',P('M-10 34C-14 50-4 58 0 72 4 58 14 50 10 34Z','#ff8a1f')+P('M-5 34C-6 44 0 50 0 56 0 50 6 44 5 34Z','#fff0b0')+P('M-15 8-30 32-12 28ZM15 8 30 32 12 28Z','#d3162e')+P('M0-48C20-28 20 8 12 34H-12C-20 8-20-28 0-48Z','#f4f6ff')+P('M0-48C20-28 20 8 12 34H2C12 6 12-24 0-48Z','#b4bcdf')+P('M0-48C8-40 12-32 14-24H-14C-12-32-8-40 0-48Z','#d3162e')+C(0,-6,8,'#33407f')+C(0,-6,5.4,'#8fe4ff')),
+lantern:()=>R(0,0,320,180,u('sky1'))+stars(26,80,'#ffe0b0')+peaks('M0 128Q60 96 120 126T240 118 320 124','#4a0f3c')+G('translate(160 118)',P('M-58 2C-40-2-34-10-30-14H30C34-10 40-2 58 2V8H-58ZM-44 26C-34 22-32 14-30 10H30C32 14 34 22 44 26V30H-44Z','#1d0720')+R(-28,8,56,30,'#2e0c30')+R(-6,-26,12,13,'#1d0720')+[-18,-4,10].map(x=>R(x,14,8,14,'#ffb02e')).join(''))+lantern(160,52,1.15)+lantern(96,64,.8)+lantern(226,60,.85)+lantern(48,38,.6)+lantern(278,36,.6),
+wheel:()=>R(0,0,320,180,'#0f49c9')+rays(160,74,20,'#5b95ff',.45)+G('translate(160 76)',C(0,0,70,'#ffc93c')+many(24,i=>{const[x,y]=at(i*T/24,65).split(' ');return C(x,y,2.6,'#fff')})+many(12,i=>P(wedge(i*T/12,(i+1)*T/12,60),['#de1530','#fff','#ff9d1f','#0a2f86'][i%4]))+C(0,0,17,'#ffc93c')+P(many(10,i=>(i?'L':'M')+at(i*T/10-1.57,i%2?5:12))+'Z','#de1530')+P('M-10-80H10L0-56Z','#fff')),
+fox:()=>R(0,0,320,180,u('ice'))+stars(40,80)+S('M-10 62C60 10 110 88 180 40S290 20 330 50','#4af0b0',20,'opacity=".35"')+S('M-10 48C70 0 120 70 190 26S300 6 330 32','#8affd8',8,'opacity=".45"')+peaks('M0 120 56 72 104 112 160 84 222 116 274 70 320 106','#1c5f7f')+P('M56 72 76 88 60 86 48 94 36 88ZM274 70 292 84 276 82 264 92 256 86Z','#e9fbff')+peaks('M0 140Q100 118 200 134T320 128','#dff5fb')+G('translate(160 98)',P('M26 34C62 38 78 14 66-8 60 10 44 14 28 14Z','#fff')+P('M66-8C72 6 64 18 56 22 56 10 60 2 66-8Z','#9fd4e6')+P('M-22 40C-26 8-16-6 0-6S36 10 34 40Z','#f7fdff')+P('M12 40C26 34 24 12 14-2 32 8 36 24 34 40Z','#b5deec')+P('M-34-44-26-16C-26-2-10 8-4 12 2 8 18-2 18-16L26-44 8-30H-16Z','#fff')+P('M-30-36-25-22-17-28ZM22-36 17-22 9-28Z','#ff9db0')+P('M-26-16C-26-2-10 8-4 12L-4-4ZM18-16C18-2 2 8-4 12L-4-4Z','#cdeaf4')+C(-15,-12,2.6,'#0b2436')+C(7,-12,2.6,'#0b2436')+P('M-8 6H0L-4 12Z','#0b2436')),
+mask:()=>R(0,0,320,180,u('plum'))+rays(160,72,14,'#ff4fa0',.14)+[-62,-38,-14,14,38,62].map((a,i)=>G(`translate(160 62) rotate(${a})`,P('M0 0C-20-30-14-58 0-70 14-58 20-30 0 0Z',i%2?'#0fa3a3':'#ff3b7f')+S('M0 0V-62','#fff',1.2,'opacity=".6"')+C(0,-52,5,'#ffc93c'))).join('')+P('M160 58C190 40 232 46 244 62 240 100 200 120 176 98 168 90 152 90 144 98 120 120 80 100 76 62 88 46 130 40 160 58Z',u('gold'))+P('M160 58C190 40 232 46 244 62 214 54 184 58 160 70 136 58 106 54 76 62 88 46 130 40 160 58Z','#fff0b5')+P('M100 78C114 64 134 70 142 82 128 94 108 92 100 78ZM220 78C206 64 186 70 178 82 192 94 212 92 220 78Z','#1c0630')+P('M160 60 167 70 160 80 153 70Z','#de1530')
+};
+/* ---------- content ---------- */
+const F={a:'Anton,Impact',b:'Bungee,Impact',c:'Cinzel,serif',l:'Limelight,serif',m:'Monoton,sans-serif',o:'Orbitron,sans-serif',p:'Pacifico,cursive',g:"'Pirata One',serif",r:'Rye,serif'};
+const games=[
+['vault','Midnight Vault','slot','a',15,96.4,'High','5,000x','0.10','Heist · Free spins','One night, one door, five reels of tumblers. Crack the combination and the vault swings open for a round of free spins.'],
+['anubis','Anubis Rising','slot','c',11.5,96.1,'High','8,000x','0.20','Ancient Egypt · Expanding wilds','The guardian weighs every spin. Wilds grow to fill whole reels when the scales tip your way.',1],
+['koi','Koi Fortune','slot','p',12.5,96.7,'Medium','2,500x','0.10','Calm · Cascading wins','Koi circle the pond and clear winning symbols as they pass, making room for more to fall.'],
+['roulette','Grand Roulette','live','l',11,97.3,'Medium','35 to 1','0.50','Live dealer · Single zero','A single-zero wheel with a live croupier. Racetrack bets and full statistics for the last 500 spins.'],
+['blackjack','Blackjack Privé','live','l',11,99.5,'Low','3 to 2','5.00','Live dealer · Seven seats','Seven seats, eight decks, dealer stands on 17. The return assumes basic strategy.'],
+['count',"The Count's Castle",'slot','g',12,95.9,'High','6,600x','0.20','Gothic · Bonus buy off','Climb the towers before sunrise. Every bat that lands turns into a wild for three spins.'],
+['deep','Deep Six','slot','b',13.5,96.3,'Medium','3,200x','0.10','Adventure · Pick bonus','Take the submarine down six levels. Each one hides a chest and a higher multiplier.'],
+['viking','Viking Tide','slot','g',16,96.0,'High','10,000x','0.20','Norse · Sticky wilds','Row for the far shore. Shields stick to the reels until the longship makes land.',1],
+['candy','Candy Comet','slot','b',11.5,96.5,'Medium','4,000x','0.10','Sweet · Cluster pays','Match five or more touching sweets and watch the comet sweep the rest off the board.'],
+['dice','Dice Royale','table','a',16,98.6,'Low','11 to 1','0.10','Quick rounds · Over or under','Two dice, one call. Set your own odds and see the chance of winning before each roll.'],
+['orchard','Lucky Orchard','slot','r',12,96.8,'Low','1,000x','0.05','Classic · Three reels','Cherries, bells and lemons on three reels and five lines. Nothing to learn.'],
+['canyon','Canyon Gold','slot','r',13,96.2,'Medium','3,600x','0.10','Western · Hold and win','Fill the cart with nuggets. Each new one resets the count to three spins.'],
+['baccarat','Baccarat Noir','live','l',12,98.9,'Low','8 to 1','1.00','Live dealer · Squeeze','Player, banker or tie, with a slow card squeeze under a single lamp.'],
+['apex','Apex','crash','o',18,97.0,'High','10,000x','0.10','Crash · Auto cash-out','The rocket climbs and so does the multiplier. Leave before it stops, or lose the stake.',1],
+['lantern','Dragon Lanterns','slot','c',10.5,96.4,'Medium','2,888x','0.10','Festival · Respins','Lanterns rise over the temple. Six of them on screen light up the respin round.'],
+['wheel','Wheel of Stars','live','b',11,96.6,'Medium','50 to 1','0.10','Live show · Four bonus games','A presenter, a two-metre wheel and four bonus rounds waiting on the starred segments.'],
+['fox','Arctic Fox','slot','c',13,96.9,'Low','1,500x','0.10','Nature · Free spins','Follow the fox under the northern lights. Tracks in the snow lead to free spins.',1],
+['mask','Masquerade','slot','l',13,96.1,'High','7,000x','0.20','Venice · Mystery symbols','Everyone arrives in disguise. At midnight the masks come off and every mystery symbol matches.']
+].map(([id,name,kind,f,s,rtp,vol,max,min,tags,text,fresh])=>({id,name,kind,f,s,rtp:rtp.toFixed(1),vol,max,min,tags,text,fresh}));
+const by=Object.fromEntries(games.map(g=>[g.id,g])),pick=s=>s.split(' ').map(i=>by[i]);
+const seats={roulette:'Open table',blackjack:'2 seats free',baccarat:'4 seats free',wheel:'Open table'};
+const spins={koi:[12,20],apex:null,vault:[5,10],canyon:[18,25]};
+$('#defs').innerHTML=Object.entries(grads).map(([k,[a,b]])=>`<linearGradient id="g-${k}" x1="0" y1="0" x2="${/gold|steel|red|green|pink/.test(k)?.6:0}" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join('')+games.map(g=>`<g id="a-${g.id}">${art[g.id]()}</g>`).join('');
+
+$('#heroArt').innerHTML=`<defs><radialGradient id="hg"><stop stop-color="#ffdf8a" stop-opacity=".85"/><stop offset=".45" stop-color="#ff9d2e" stop-opacity=".3"/><stop offset="1" stop-color="#ff9d2e" stop-opacity="0"/></radialGradient></defs>`+R(0,0,1600,900,u('vault'))
++many(9,i=>R(i*190-20,0,6,640,'#04141a','opacity=".5"'))+many(4,i=>R(0,i*160+30,1600,6,'#04141a','opacity=".5"'))
++many(9,i=>many(4,j=>C(i*190+4,i%2?j*160+52:j*160+12,5,'#2f7480')))
++P('M0 640H1600V900H0Z','#04161b')+C(1010,400,620,'url(#hg)')
++P('M760 640 420 900H1330L1230 640Z','#ffc04a','opacity=".34"')
++C(1130,400,352,'#04141a')+C(1130,400,336,'#7a4708')+C(1050,400,268,u('glow'))+G('translate(790 520)',bars(20,60,4,.9))
++G('translate(1130 400)',G('translate(34 0)',C(0,0,300,'#02090c')+door(296)))+`<g transform="translate(34 0)"><g class="wheel">${G('translate(1130 400)',wheel(296))}</g></g>`
++bars(1290,700,4,1.5)+bars(1120,740,3,1.3)
++G('translate(820 500)',`<ellipse cx="-70" cy="262" rx="150" ry="16" fill="#0009"/>`+P('M-66-150C-66-164-44-168-30-164-18-168-2-162-2-150L24-142C28-136 10-132-30-132S-94-136-88-142Z','#050c10')+P('M-52-134H-12C-10-112-20-98-32-98S-54-112-52-134Z','#0c171c')+P('M-32-104C-2-100 24-88 30-60L46 74 28 80 14-4 26 170H8L2 260H-24L-30 176-40 260H-66L-68 170H-88L-74-4-92 80-110 74-92-60C-86-88-62-100-32-104Z','#050c10')+P('M2-96C20-90 28-78 30-60L46 74 40 76 22-52C20-74 14-86 2-96Z','#ffc04a')+R(20,76,70,50,'#0a1419','rx="6"')+S('M40 76V66H70V76','#ffc04a',4));
+
+/* ---------- state ---------- */
+let mode='guest',list=['deep','lantern','mask'],cap=200,used=30,off='',secs=1450,opener=null;
+const ic={play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg>',plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>',ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m4 13 5 5L20 6"/></svg>',down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>',r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m8 3 9 9-9 9"/></svg>',l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m16 3-9 9 9 9"/></svg>'};
+const pic=(g,k=1,flag='')=>`<span class="art"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#a-${g.id}"/></svg>${flag&&`<span class="flag">${flag}</span>`}<span class="name" style="font-family:${F[g.f]};--s:${g.s*k}">${g.name}</span></span>`;
+const tile=(g,k,flag,extra='')=>`<button class="card" data-open="${g.id}">${pic(g,k,flag)}${extra}</button>`;
+const flagOf=g=>g.fresh?'New':'';
+const row=(title,cls,cards)=>`<section class="row ${cls}"><h2>${title}</h2><button class="arrow p" aria-label="Scroll back: ${title}">${ic.l}</button><div class="track">${cards}</div><button class="arrow n" aria-label="Scroll on: ${title}">${ic.r}</button></section>`;
+const plain=(t,ids)=>row(t,'',pick(ids).map(g=>tile(g,1,flagOf(g))).join(''));
+const top10=()=>row('Top 10 games today','top',pick('koi vault apex anubis roulette candy viking blackjack fox dice').map((g,i)=>`<button class="card" data-open="${g.id}" aria-label="Number ${i+1}, ${g.name}"><svg class="num" viewBox="0 0 ${i==9?190:120} 200" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><text x="${i==9?95:60}" y="188" text-anchor="middle">${i+1}</text></svg>${pic(g,1.45)}</button>`).join(''));
+const live=()=>row('Live tables, open now','live',pick('roulette blackjack wheel baccarat').concat(pick('dice')).filter(g=>g.kind=='live').map(g=>tile(g,1.2,'Live',`<span class="under"><span>From €${g.min}</span><span>${seats[g.id]}</span></span>`)).join(''));
+const cont=()=>row('Continue playing','',['koi','vault','canyon'].map(i=>{const[a,b]=spins[i];return tile(by[i],1,'',`<span class="bar"><i style="width:${a/b*100}%"></i></span><span class="under"><span>Free spin ${a} of ${b}</span></span>`)}).join('')+tile(by.roulette,1,'',`<span class="under"><span>Last played yesterday</span></span>`)+tile(by.apex,1,'',`<span class="under"><span>Last played Sunday</span></span>`));
+const views={home:'Home',slots:'Slots',live:'Live casino',tables:'Tables',new:'New','my-list':'My list'};
+const sets={slots:g=>g.kind=='slot',live:g=>g.kind=='live',tables:g=>/table|crash/.test(g.kind)||/roulette|blackjack|baccarat/.test(g.id),new:g=>g.fresh,'my-list':g=>list.includes(g.id)};
+const here=()=>views[location.hash.slice(1)]?location.hash.slice(1):'home';
+const draw=()=>{
+  hide();const v=here(),q=$('#q').value.trim().toLowerCase(),home=v=='home'&&!q;
+  document.documentElement.dataset.mode=mode;
+  document.body.className=home?'home':'view';$('#hero').hidden=!home;$('#strip').hidden=!home;$('#promo').hidden=!home;
+  $('#find').classList.toggle('on',!!q);
+  $('#nav').innerHTML=Object.entries(views).filter(([k])=>k!='my-list'||mode=='player').map(([k,n])=>`<a href="#${k}" ${k==v&&!q?'aria-current="page"':''}>${n}</a>`).join('');
+  $$('[data-mode-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.modeSet==mode));
+  $('#left').textContent='€'+Math.max(0,cap-used)+' of €'+cap;
+  if(home){
+    $('#rows').innerHTML=mode=='player'
+    ?cont()+top10()+plain('Because you played Koi Fortune','fox lantern orchard deep candy mask')+live()+(list.length?plain('My list',list.join(' ')):'')+plain('New this week','viking apex fox anubis')+plain('Long odds, big wins','viking apex anubis mask count vault')
+    :top10()+plain('New this week','viking apex fox anubis candy mask')+live()+plain('Easy to start','orchard fox dice koi lantern canyon')+plain('Night stories','count vault mask baccarat lantern deep');
+  }else{
+    const hit=q?games.filter(g=>(g.name+' '+g.tags+' '+g.kind).toLowerCase().includes(q)):games.filter(sets[v]);
+    $('#rows').innerHTML='<h1></h1>'+(hit.length?`<div class="grid">${hit.map(g=>tile(g,1,g.kind=='live'?'Live':flagOf(g),`<span class="under"><span>RTP ${g.rtp}%</span><span>From €${g.min}</span></span>`)).join('')}</div>`:`<p class="none">${q?'No games match. Try “Egypt”, “live” or “free spins”.':'Your list is empty. Add a game with the plus button on its card.'}</p>`);
+    $('#rows h1').textContent=q?`Results for “${$('#q').value.trim()}”`:views[v];
+  }
+};
+const say=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>e.hidden=true,3200);const d=$('dialog[open]');(d||document.body).append(e)};
+const show=id=>{hide();$$('dialog[open]').forEach(d=>d.close());$('#'+id).showModal()};
+const acts=g=>mode=='player'?`<button class="btn white big" data-play="${g.id}">${ic.play}Play</button>`:`<button class="btn big" data-do="join">Join to play</button>`;
+const addBtn=g=>mode=='player'?`<button class="rd" data-list="${g.id}" aria-label="${list.includes(g.id)?'Remove from':'Add to'} my list">${list.includes(g.id)?ic.ok:ic.plus}</button>`:'';
+const metaOf=g=>`<div class="meta"><b>RTP ${g.rtp}%</b><span>${g.vol} volatility</span><span>From €${g.min}</span></div>`;
+const open=id=>{const g=by[id];
+  $('#game').innerHTML=`<button class="rd x" data-close aria-label="Close">✕</button>${pic(g,.8)}<div class="body"><div class="acts" style="align-items:center">${acts(g)}${addBtn(g)}</div>
+  <div class="split"><div><p style="font-size:18px">${g.text}</p><p class="tags">${g.tags}</p></div><dl><dt>Return to player</dt><dd>${g.rtp}%</dd><dt>Volatility</dt><dd>${g.vol}</dd><dt>${/live|table/.test(g.kind)?'Top payout':'Max win'}</dt><dd>${g.max}</dd><dt>Minimum bet</dt><dd>€${g.min}</dd></dl></div>
+  <h3>More like this</h3><div class="more">${games.filter(o=>o.id!=id).sort((a,b)=>(b.kind==g.kind)+(b.vol==g.vol)-(a.kind==g.kind)-(a.vol==g.vol)).slice(0,6).map(o=>tile(o,1,flagOf(o))).join('')}</div></div>`;
+  $('#game').dataset.id=id;show('game');$('#game').scrollTop=0};
+const play=id=>{if(off)return say(off=='good'?'You are excluded from play.':`You are on a break for ${off}.`);const g=by[id];
+  $('#stage').innerHTML=pic(g).replace(/<span class="name".*?<\/span>/,'')+`<button class="rd x" data-close aria-label="Leave game">✕</button><div><h2>${g.name}</h2><i></i><p>The studio's game window opens here.</p><p>Balance €84.50</p></div>`;show('stage')};
+
+/* ---------- hover card ---------- */
+const pop=$('#pop');let timer;
+const hide=()=>{clearTimeout(timer);pop.hidden=true};
+document.addEventListener('pointerover',e=>{
+  if(e.pointerType!='mouse'||$('dialog[open]'))return;
+  if(pop.contains(e.target))return clearTimeout(timer);
+  const c=e.target.closest('main .card');clearTimeout(timer);
+  if(!c){if(!pop.hidden)timer=setTimeout(hide,120);return}
+  timer=setTimeout(()=>{const g=by[c.dataset.open],b=c.querySelector('.art').getBoundingClientRect(),w=Math.min(380,Math.max(330,b.width*1.35));
+    pop.innerHTML=`<div data-open="${g.id}">${pic(g)}</div><div class="info"><div class="rounds">${mode=='player'?`<button class="rd go" data-play="${g.id}" aria-label="Play ${g.name}">${ic.play}</button>`:`<button class="btn" data-do="join">Join to play</button>`}${addBtn(g)}<button class="rd end" data-open="${g.id}" aria-label="More about ${g.name}">${ic.down}</button></div>${metaOf(g)}<p class="tags">${g.tags}</p></div>`;
+    pop.hidden=true;pop.style.width=w+'px';pop.hidden=false;
+    const h=pop.offsetHeight,vw=document.documentElement.clientWidth;
+    pop.style.left=Math.max(12,Math.min(vw-w-12,b.left+b.width/2-w/2))+'px';
+    pop.style.top=scrollY+Math.max(76,Math.min(innerHeight-h-12,b.top+b.height/2-h/2))+'px'},380)});
+document.addEventListener('scroll',e=>{if(e.target!==document&&!pop.hidden)hide()},true);
+addEventListener('scroll',()=>$('#head').classList.toggle('solid',scrollY>20),{passive:true});
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target,b=s=>t.closest(s);let x;
+  if(t.matches('dialog'))return t.close();
+  if(b('[data-close]'))return b('dialog').close();
+  if(x=b('.arrow')){const k=x.parentNode.querySelector('.track'),d=x.matches('.n')?1:-1;return k.scrollBy({left:d*k.clientWidth*.85,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  if(x=b('[data-mode-set]')){mode=x.dataset.modeSet;if(mode=='guest'&&here()=='my-list')location.hash='home';draw();return}
+  if(x=b('[data-play]'))return play(x.dataset.play);
+  if(x=b('[data-list]')){const id=x.dataset.list,has=list.includes(id);list=has?list.filter(i=>i!=id):[...list,id];const inGame=$('#game').open,y=scrollY;draw();scrollTo({top:y,behavior:'instant'});if(inGame)open(id);return say(has?'Removed from my list':'Added to my list')}
+  if(x=b('[data-break]')){off=x.dataset.break;$('#limits').close();return say(off=='good'?'Self-exclusion is on. Games are closed.':`Break started: ${off}. Games are closed.`)}
+  if(x=b('[data-do]')){const a=x.dataset.do;
+    if(a=='join')return show('join');
+    if(a=='limits'){if(mode=='guest')return say('Limits are set in your account. Switch to Player to see them.');$('#cap').value=cap;$('#capv').textContent='€'+cap;return show('limits')}
+    return say(a=='cash'?'The cashier opens here.':'This page is not part of the prototype.')}
+  if(x=b('[data-open]'))open(x.dataset.open)});
+$('#jf').onsubmit=e=>{e.preventDefault();$('#join').close();e.target.reset();mode='player';draw();scrollTo(0,0);say('Signed in as a sample player')};
+$('#cap').oninput=e=>$('#capv').textContent='€'+e.target.value;
+$('#lf').onsubmit=e=>{e.preventDefault();const n=+$('#cap').value,up=n>cap;if(!up)cap=n;$('#limits').close();draw();say(up?`€${n} a day starts in 24 hours`:`Limit saved: €${n} a day`)};
+$('#q').oninput=()=>{draw();scrollTo({top:0,behavior:'instant'})};
+addEventListener('hashchange',()=>{$('#q').value='';draw();scrollTo({top:0,behavior:'instant'})});
+setInterval(()=>{if(mode!='player')return;secs++;$('#clock').textContent=[secs/3600,secs/60%60,secs%60].map(n=>String(n|0).padStart(2,'0')).join(':')},1000);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({mode,list,cap,off,secs,q:$('#q').value}));
+const start=d=>{d=d||{};mode=d.mode||mode;list=d.list||list;cap=d.cap||cap;off=d.off||'';secs=d.secs||secs;$('#q').value=d.q||'';draw()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
